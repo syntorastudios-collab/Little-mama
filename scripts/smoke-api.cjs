@@ -16,11 +16,13 @@ global.fetch = async (url, options = {}) => {
     return new Response(null, {status:204});
   }
   if (options.method === 'POST' && table === 'settings') {
+    const inserted = [];
     for (const row of payload) {
       const current = tables.settings.find(item => item.key === row.key);
       if (current) current.value = row.value;
-      else tables.settings.push(row);
+      else { tables.settings.push(row); inserted.push(row); }
     }
+    if (options.headers?.Prefer?.includes('return=representation')) return Response.json(inserted,{status:201});
     return new Response(null, {status:204});
   }
   if (table === 'products') return Response.json(tables.products);
@@ -41,6 +43,9 @@ function invoke() {
   assert.equal(first.data.products.length,70);
   assert.equal(first.data.settings.menu_ready,'true');
   assert.equal(first.data.settings.currency,'MAD');
+  tables.products.push(...tables.products.map(item=>({...item,id:item.id+70})));
+  const duplicateCheck = await invoke();
+  assert.equal(duplicateCheck.data.products.length,70);
   await invoke();
   assert.equal(productSeedCount,1);
   console.log('API state smoke check passed: 70 items, MAD, menu ready, seeded once.');
