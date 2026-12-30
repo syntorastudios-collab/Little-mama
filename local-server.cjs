@@ -59,6 +59,20 @@ http.createServer(async (req,res) => {
     const r = db.prepare('INSERT INTO orders(customer,phone,email,type,address,instructions,items,subtotal,fee,total,status) VALUES(?,?,?,?,?,?,?,?,?,?,?)').run(b.customer,b.phone,b.email||'',b.type||'Pickup',b.address||'',b.instructions||'',JSON.stringify(b.items),subtotal,fee,subtotal+fee,'Received');
     return send(res,201,{id:Number(r.lastInsertRowid),total:subtotal+fee});
   }
+  if (url.pathname === '/api/orders' && req.method === 'GET') {
+    const phone=String(url.searchParams.get('phone')||'').replace(/\D/g,'');
+    if(!phone)return send(res,400,{error:'Phone number is required.'});
+    const orders=db.prepare('SELECT * FROM orders ORDER BY id DESC').all().filter(o=>String(o.phone).replace(/\D/g,'')===phone).map(o=>({...o,items:JSON.parse(o.items)}));
+    return send(res,200,{orders});
+  }
+  const tracked=url.pathname.match(/^\/api\/orders\/(\d+)$/);
+  if(tracked&&req.method==='GET'){
+    const phone=String(url.searchParams.get('phone')||'').replace(/\D/g,'');
+    if(!phone)return send(res,400,{error:'Phone number is required.'});
+    const order=db.prepare('SELECT * FROM orders WHERE id=?').get(Number(tracked[1]));
+    if(!order||String(order.phone).replace(/\D/g,'')!==phone)return send(res,404,{error:'Order not found.'});
+    return send(res,200,{...order,items:JSON.parse(order.items)});
+  }
   const match = url.pathname.match(/^\/api\/(orders|products|inventory)\/(\d+)$/);
   if (match && req.method === 'PATCH') {
     const [,kind,rawId] = match, id=Number(rawId), b=await body(req);
