@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="Little Mama pizza mark">
+  <rect x="2" y="2" width="68" height="68" rx="22" fill="#B83228"/>
+  <path d="M19 22 53 14 39 57 19 22Z" fill="#FFF4E7" stroke="#F2764A" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M19 22 53 14" fill="none" stroke="#53794F" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="31" cy="31" r="3.2" fill="#B83228"/><circle cx="40" cy="26" r="2.8" fill="#B83228"/><circle cx="35" cy="42" r="3" fill="#B83228"/>
+  <path d="m25 35 2.2 1.3m17-11 2.3 1.3m-9 19 2.1 1.1" stroke="#53794F" stroke-width="2" stroke-linecap="round"/>
+</svg>

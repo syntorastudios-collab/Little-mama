@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#b83228">
+  <meta name="description" content="Little Mama — wood-fired pizza, handmade pasta and good things made with love. Served with flavor.">
+  <title>Little Mama | Pizza, Pasta &amp; More</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#home" data-page="home" aria-label="Little Mama home"><img src="/logo.svg" alt=""><span>little mama<small>WOOD-FIRED · MADE WITH LOVE</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button data-page="home">Home</button><button data-page="menu">Menu</button><button data-page="specials">Pizza specials</button><button class="nav-build" data-page="builder">Build your pizza <span>↗</span></button><button data-page="about">Our story</button><button data-page="contact">Contact</button>
+    </nav>
+    <div class="header-actions"><button class="icon-button order-link" data-page="account" aria-label="Customer account">Account</button><button class="icon-button order-link" data-page="track" aria-label="Track your order">Track</button><button class="cart-button" data-page="cart"><span class="bag-icon">▱</span> Bag <b id="cart-count">0</b></button><button class="mobile-menu" id="menu-toggle" aria-label="Toggle menu">☰</button></div>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <footer class="site-footer">
+    <div class="footer-top"><a class="wordmark footer-mark" href="#home" data-page="home"><img src="/logo.svg" alt=""><span>little mama<small>WOOD-FIRED · MADE WITH LOVE</small></span></a><p>Made with love.<br>Served with flavor.</p><div><span class="footer-kicker">COME HUNGRY</span><p>Open daily · 11:30 am—10 pm<br>Fès, Morocco</p></div><div><span class="footer-kicker">SAY CIAO</span><p><a href="tel:+212654613338">+212 654 613 338</a><br><span>Fès, Morocco</span><br><button class="footer-inline" data-page="contact">Contact Little Mama ↗</button></p></div></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> Little Mama</span><span>Pizza first. Always made with love.</span><button data-page="admin">Team sign in →</button></div>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
