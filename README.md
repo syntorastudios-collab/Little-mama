@@ -7,7 +7,7 @@ Little Mama's Fès ordering site.
 Requires Node.js 22 or later.
 
 ```powershell
-node server.js
+node local-server.cjs
 ```
 
 Open http://127.0.0.1:4173.

@@ -4,8 +4,9 @@ const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 
 const PORT = Number(process.env.PORT || 4173);
-const ROOT = __dirname;
-const db = new DatabaseSync(path.join(ROOT, 'little-mama.sqlite'));
+const PROJECT_ROOT = __dirname;
+const ROOT = path.join(__dirname, 'public');
+const db = new DatabaseSync(path.join(PROJECT_ROOT, 'little-mama.sqlite'));
 db.exec(`
   PRAGMA journal_mode=WAL;
   CREATE TABLE IF NOT EXISTS products(id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, price REAL NOT NULL, description TEXT NOT NULL, emoji TEXT NOT NULL, popular INTEGER DEFAULT 0, available INTEGER DEFAULT 1);
