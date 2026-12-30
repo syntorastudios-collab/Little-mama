@@ -1,7 +1,7 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cash = n => `${Number(n||0).toLocaleString('fr-MA',{maximumFractionDigits:2})} DH`;
-let state={products:[],orders:[],inventory:[],settings:{delivery_fee:'4'}}, page=location.pathname==='/admin'?'admin':location.pathname==='/orders'?'cashier-login':'home', menuFilter='All', builderStep=0, builder={crust:'Classic Italian',size:'Medium',sauce:'San Marzano',cheese:'Fior di latte',toppings:[],placements:[],note:''}, cart=JSON.parse(localStorage.getItem('lm-cart')||'[]'), activeAdmin='Overview', lastOrder=localStorage.getItem('lm-last-order'), toastTimer;
+let state={products:[],orders:[],inventory:[],settings:{delivery_fee:'4'}}, page=location.pathname.replace(/\/+$/,'')==='/admin'?'admin':location.pathname.replace(/\/+$/,'')==='/orders'?'cashier-login':'home', menuFilter='All', builderStep=0, builder={crust:'Classic Italian',size:'Medium',sauce:'San Marzano',cheese:'Fior di latte',toppings:[],placements:[],note:''}, cart=JSON.parse(localStorage.getItem('lm-cart')||'[]'), activeAdmin='Overview', lastOrder=localStorage.getItem('lm-last-order'), toastTimer;
 const stages=['Received','Accepted','Preparing','In the Oven','Ready for Pickup','Out for Delivery','Delivered'];
 const apiBase=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?(location.port==='4173'?'/api':'http://127.0.0.1:4173/api'):'/api';
 let backendUnavailable=false;const isLocalHost=location.hostname==='localhost'||location.hostname==='127.0.0.1';
